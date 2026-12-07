@@ -159,13 +159,7 @@ export class ScrollAnimations {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-revealed');
-        } else {
-          // When element scrolls completely out of viewport (either below or above),
-          // remove is-revealed so it smoothly re-enters from its side when scrolled back
-          const rect = entry.target.getBoundingClientRect();
-          if (rect.top > window.innerHeight || rect.bottom < 0) {
-            entry.target.classList.remove('is-revealed');
-          }
+          revealObserver.unobserve(entry.target);
         }
       });
     }, observerOptions);
