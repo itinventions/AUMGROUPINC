@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> Prince
 # ============================================================================
 # AUM GROUP INC. — Fine Jewellery & Gems
 # Hostinger & Production Deployment .gitignore
@@ -54,3 +58,12 @@ scratch/
 
 # Node dependencies (if ever installed)
 node_modules/
+<<<<<<< HEAD
+=======
+=======
+node_modules
+dist
+.DS_Store
+*.local
+>>>>>>> AUMGROUPINC/Neev
+>>>>>>> Prince
