@@ -12,8 +12,80 @@ import { ScrollAnimations } from './scrollAnimations.js';
 import { GemsMarquee } from './gemsMarquee.js';
 import { Testimonials } from './testimonials.js?v=6.4';
 
-/* Comprehensive Database for 5 Sections of New Arrivals */
+/* Comprehensive Database for Homepage Best Sellers & New Arrivals */
 const NEW_ARRIVALS_DATA = {
+  'bs-1': {
+    id: 'bs-1',
+    category: 'diamonds',
+    eyebrow: 'Diamond Vault',
+    title: 'Lumière Drops',
+    usdPrice: 3850,
+    sku: 'AUM-BS-101',
+    image: 'assets/navy-gold-4k/04_Products/08_diamond_drop_earrings.jpg',
+    cert: 'GIA Certified Natural Diamonds',
+    desc: 'Delicate 950 platinum drop earrings featuring matched pear-cut and round brilliant natural diamonds engineered for luminous movement.',
+    specs: [
+      { label: 'Metal Purity', val: 'Solid 950 Platinum (Pt950 Hallmarked)' },
+      { label: 'Total Diamond Weight', val: '1.80 Carats (Matched Pear & Round)' },
+      { label: 'Color & Clarity', val: 'Colorless D-E / Clarity VVS1' },
+      { label: 'Certification', val: 'GIA Laser-Inscribed Dossier' },
+      { label: 'Fastening', val: 'Articulated Post with Security Clutch' }
+    ]
+  },
+  'bs-2': {
+    id: 'bs-2',
+    category: 'gold-studded',
+    eyebrow: 'Gold Atelier',
+    title: 'Aurelia Bracelet',
+    usdPrice: 4950,
+    sku: 'AUM-BS-102',
+    image: 'assets/navy-gold-4k/04_Products/09_gold_tennis_bracelet.jpg',
+    cert: 'IGI Certified • 18K Solid Gold',
+    desc: 'Solid 18K yellow gold architectural tennis bracelet hand-set with a continuous ribbon of E-F VVS natural brilliant diamonds.',
+    specs: [
+      { label: 'Metal Purity', val: 'Solid 18K Yellow Gold (750 Swiss Assay)' },
+      { label: 'Total Diamond Weight', val: '3.20 Carats Round Brilliant' },
+      { label: 'Color & Clarity', val: 'E-F Color / VVS2 Clarity' },
+      { label: 'Certification', val: 'IGI International Certificate' },
+      { label: 'Clasp', val: 'Concealed Box Clasp with Dual Figure-8 Safety' }
+    ]
+  },
+  'bs-3': {
+    id: 'bs-3',
+    category: 'diamonds',
+    eyebrow: 'Diamond Vault',
+    title: 'Celeste Solitaire',
+    usdPrice: 5600,
+    sku: 'AUM-BS-103',
+    image: 'assets/navy-gold-4k/04_Products/10_diamond_ring.jpg',
+    cert: 'GIA Certified #6481920491',
+    desc: 'A 1.75-carat round brilliant natural diamond suspended above a micro-pavé halo and cathedral band in solid 950 platinum.',
+    specs: [
+      { label: 'Metal Purity', val: 'Solid 950 Platinum (Pt950 Hallmarked)' },
+      { label: 'Center Diamond', val: '1.75 Carats Round Brilliant (3X EX)' },
+      { label: 'Color & Clarity', val: 'D Color / VVS1 Clarity' },
+      { label: 'Accent Pavé', val: '0.45 Carats Natural Micro-Pavé' },
+      { label: 'Certification', val: 'Gemological Institute of America (GIA)' }
+    ]
+  },
+  'bs-4': {
+    id: 'bs-4',
+    category: 'gemstones',
+    eyebrow: 'Gemstone Archive',
+    title: 'Sapphire Pendant',
+    usdPrice: 3200,
+    sku: 'AUM-BS-104',
+    image: 'assets/navy-gold-4k/04_Products/11_blue_gemstone_pendant.jpg',
+    cert: 'Gübelin & GIA Authenticated',
+    desc: 'An unheated pear-cut royal blue Ceylon sapphire encircled by natural brilliant-cut diamonds on an 18-inch solid 18K yellow gold chain.',
+    specs: [
+      { label: 'Metal Purity', val: 'Solid 18K Yellow Gold (750 Hallmarked)' },
+      { label: 'Primary Gemstone', val: '2.10 Carats Unheated Ceylon Sapphire' },
+      { label: 'Origin', val: 'Ratnapura, Sri Lanka' },
+      { label: 'Halo Diamonds', val: '0.52 Carats Natural Diamonds (F / VS1)' },
+      { label: 'Chain Length', val: '18 Inches Adjustable Fine Cable Chain' }
+    ]
+  },
   'na-1': {
     id: 'na-1',
     category: 'gold-studded',
@@ -539,7 +611,15 @@ class App {
         const pid = btn.getAttribute('data-id');
         const product = NEW_ARRIVALS_DATA[pid];
         if (product && window.toggleWishlist) {
-          window.toggleWishlist(product);
+          window.toggleWishlist({
+            id: product.id,
+            name: product.title || product.name,
+            price: product.usdPrice,
+            image: product.image,
+            category: product.category,
+            metal: product.eyebrow
+          });
+          btn.classList.toggle('is-wishlisted');
         }
       });
     });

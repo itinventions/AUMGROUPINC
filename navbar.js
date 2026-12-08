@@ -197,19 +197,22 @@ export class Navbar {
 
       <aside class="shop-cart-drawer" id="cart-drawer" aria-label="Shopping Bag">
         <div class="drawer-header">
-          <h3 class="drawer-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span>Shopping Bag</span>
-          </h3>
+          <div class="drawer-header-left">
+            <span class="drawer-header-kicker">AUM GROUP INC.</span>
+            <h3 class="drawer-title">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Shopping Bag</span>
+            </h3>
+          </div>
           <button type="button" class="drawer-close-btn" id="cart-close-btn" aria-label="Close Bag">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
 
         <div class="cart-progress-box" id="cart-shipping-box">
           <div class="cart-progress-box-header">
-            <span class="text-xs font-medium text-[#181715]" id="cart-shipping-tracker">Complimentary Armored Courier on orders over $5,000</span>
-            <span class="text-xs font-bold text-aum-emerald" id="cart-shipping-percent">0%</span>
+            <span class="cart-progress-tracker" id="cart-shipping-tracker">Complimentary Armored Courier on orders over $5,000</span>
+            <span class="cart-progress-percent" id="cart-shipping-percent">0%</span>
           </div>
           <div class="cart-progress-bar-track">
             <div class="cart-progress-bar-fill" id="cart-shipping-fill"></div>
@@ -223,15 +226,15 @@ export class Navbar {
             <span class="drawer-subtotal-lbl">Estimated Total</span>
             <span class="drawer-subtotal-val" id="cart-subtotal">$0</span>
           </div>
-          <p class="drawer-subtotal-note">Sales taxes &amp; armored insurance calculated at checkout.</p>
+          <p class="drawer-subtotal-note">Insured transit &amp; certification dossier prepared at confirmation.</p>
           <button type="button" class="btn-drawer-checkout" id="cart-checkout-btn">
-            Proceed To Secure Checkout
+            Proceed To Concierge Checkout &rarr;
           </button>
           <div class="drawer-trust-badges">
             <span>GIA Verified</span>
-            <span>•</span>
+            <span>&bull;</span>
             <span>Armored Transit</span>
-            <span>•</span>
+            <span>&bull;</span>
             <span>30-Day Returns</span>
           </div>
         </div>
@@ -239,20 +242,23 @@ export class Navbar {
 
       <aside class="shop-cart-drawer" id="wishlist-drawer" aria-label="Curated Wishlist">
         <div class="drawer-header">
-          <h3 class="drawer-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            <span>Curated Wishlist</span>
-          </h3>
+          <div class="drawer-header-left">
+            <span class="drawer-header-kicker">PRIVATE ARCHIVE</span>
+            <h3 class="drawer-title">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              <span>Curated Wishlist</span>
+            </h3>
+          </div>
           <button type="button" class="drawer-close-btn" id="wishlist-close-btn" aria-label="Close Wishlist">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
 
         <div class="drawer-items-list" id="wishlist-items-list"></div>
 
         <div class="drawer-footer">
-          <a href="shop.html" class="btn-drawer-checkout text-center block" id="wishlist-discover-btn">
-            Discover Collections
+          <a href="shop.html" class="btn-drawer-checkout" id="wishlist-discover-btn">
+            Discover Collections &rarr;
           </a>
         </div>
       </aside>
@@ -665,14 +671,14 @@ export class Navbar {
 
     if (cart.length === 0) {
       listEl.innerHTML = `
-        <div class="drawer-empty-state text-center py-12 px-4">
-          <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center bg-[#f0ece4] text-[#004438]">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="drawer-empty-state">
+          <div class="drawer-empty-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </div>
-          <h4 class="font-serif text-xl font-medium text-[#181715] mb-1">Your Shopping Bag is Empty</h4>
-          <p class="font-sans text-xs text-[#7A756D] mb-6">Discover timeless fine jewellery and certified gemstones in our Haute Collections.</p>
-          <a href="shop.html" class="inline-block px-6 py-2.5 bg-[#004438] text-white text-xs tracking-wider uppercase font-medium hover:bg-[#065b4c] transition-colors" onclick="window.closeCartDrawer?.();">
-            Explore Collections
+          <h4 class="drawer-empty-title">Your Shopping Bag is Empty</h4>
+          <p class="drawer-empty-desc">Discover GIA-certified natural diamonds, 18K solid gold, and rare gemstone creations.</p>
+          <a href="shop.html" class="drawer-empty-cta" onclick="window.closeCartDrawer?.();">
+            Explore Collections &rarr;
           </a>
         </div>
       `;
@@ -694,25 +700,25 @@ export class Navbar {
       subtotal += itemTotal;
 
       return `
-        <div class="drawer-item-row flex gap-4 pb-4 border-b border-[#F0ECE4]" data-id="${item.id}">
-          <img src="${item.image || 'assets/images/shop/products/prod-1-a.jpg'}" alt="${item.name || item.title}" class="drawer-item-thumb w-20 h-20 object-cover border border-[#E4DFD5]">
-          <div class="drawer-item-details flex-1 flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2">
+        <div class="drawer-item-row" data-id="${item.id}">
+          <img src="${item.image || 'assets/images/shop/products/prod-1-a.jpg'}" alt="${item.name || item.title}" class="drawer-item-thumb">
+          <div class="drawer-item-details">
+            <div class="drawer-item-head">
               <div>
-                <h5 class="drawer-item-title font-serif text-sm font-medium text-[#181715] leading-snug">${item.name || item.title}</h5>
-                <span class="drawer-item-meta text-[11px] text-[#7A756D] block mt-0.5">${item.metal || item.category || 'Fine Jewellery'} • Size: ${item.size || 'Standard'}</span>
+                <h5 class="drawer-item-title">${item.name || item.title}</h5>
+                <span class="drawer-item-meta">${item.metal || item.category || 'Fine Jewellery'} &bull; Size: ${item.size || 'Standard'}</span>
               </div>
-              <button type="button" class="text-[#7A756D] hover:text-[#402020] p-1 transition-colors" data-cart-action="remove" data-id="${item.id}" aria-label="Remove item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <button type="button" class="drawer-item-remove" data-cart-action="remove" data-id="${item.id}" aria-label="Remove item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
-            <div class="flex items-center justify-between mt-2">
-              <div class="flex items-center border border-[#D6D1C4] rounded-none">
-                <button type="button" class="w-6 h-6 flex items-center justify-center text-xs text-[#181715] hover:bg-[#F0ECE4]" data-cart-action="minus" data-id="${item.id}">-</button>
-                <span class="w-6 text-center text-xs font-mono font-medium">${qty}</span>
-                <button type="button" class="w-6 h-6 flex items-center justify-center text-xs text-[#181715] hover:bg-[#F0ECE4]" data-cart-action="plus" data-id="${item.id}">+</button>
+            <div class="drawer-item-bottom">
+              <div class="drawer-qty-stepper">
+                <button type="button" class="drawer-qty-btn" data-cart-action="minus" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                <span class="drawer-qty-val">${qty}</span>
+                <button type="button" class="drawer-qty-btn" data-cart-action="plus" data-id="${item.id}" aria-label="Increase quantity">+</button>
               </div>
-              <span class="drawer-item-price font-serif text-sm font-semibold text-[#004438]">${formatPrice(itemTotal)}</span>
+              <span class="drawer-item-price">${formatPrice(itemTotal)}</span>
             </div>
           </div>
         </div>
@@ -743,14 +749,14 @@ export class Navbar {
 
     if (list.length === 0) {
       listEl.innerHTML = `
-        <div class="drawer-empty-state text-center py-12 px-4">
-          <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center bg-[#f0ece4] text-[#402020]">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="drawer-empty-state">
+          <div class="drawer-empty-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
-          <h4 class="font-serif text-xl font-medium text-[#181715] mb-1">Your Curated Wishlist is Empty</h4>
-          <p class="font-sans text-xs text-[#7A756D] mb-6">Save your cherished creations while browsing our high jewellery and gemstone archives.</p>
-          <a href="shop.html" class="inline-block px-6 py-2.5 bg-[#402020] text-white text-xs tracking-wider uppercase font-medium hover:bg-[#592b2b] transition-colors" onclick="window.closeWishlistDrawer?.();">
-            Discover Collections
+          <h4 class="drawer-empty-title">Your Curated Wishlist is Empty</h4>
+          <p class="drawer-empty-desc">Save cherished pieces while exploring our diamond, gold, and rare gemstone vaults.</p>
+          <a href="shop.html" class="drawer-empty-cta" onclick="window.closeWishlistDrawer?.();">
+            Discover Collections &rarr;
           </a>
         </div>
       `;
@@ -760,21 +766,21 @@ export class Navbar {
     listEl.innerHTML = list.map(item => {
       const price = item.usdPrice || item.price || 0;
       return `
-        <div class="drawer-item-row flex gap-4 pb-4 border-b border-[#F0ECE4]" data-id="${item.id}">
-          <img src="${item.image || 'assets/images/shop/products/prod-1-a.jpg'}" alt="${item.name || item.title}" class="drawer-item-thumb w-20 h-20 object-cover border border-[#E4DFD5]">
-          <div class="drawer-item-details flex-1 flex flex-col justify-between">
-            <div class="flex items-start justify-between gap-2">
+        <div class="drawer-item-row" data-id="${item.id}">
+          <img src="${item.image || 'assets/images/shop/products/prod-1-a.jpg'}" alt="${item.name || item.title}" class="drawer-item-thumb">
+          <div class="drawer-item-details">
+            <div class="drawer-item-head">
               <div>
-                <h5 class="drawer-item-title font-serif text-sm font-medium text-[#181715] leading-snug">${item.name || item.title}</h5>
-                <span class="drawer-item-meta text-[11px] text-[#7A756D] block mt-0.5">${item.metal || item.category || 'Haute Joaillerie'}</span>
+                <h5 class="drawer-item-title">${item.name || item.title}</h5>
+                <span class="drawer-item-meta">${item.metal || item.category || 'Haute Joaillerie'}</span>
               </div>
-              <button type="button" class="text-[#7A756D] hover:text-[#402020] p-1 transition-colors" data-wishlist-action="remove" data-id="${item.id}" aria-label="Remove from wishlist">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <button type="button" class="drawer-item-remove" data-wishlist-action="remove" data-id="${item.id}" aria-label="Remove from wishlist">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
-            <div class="flex items-center justify-between mt-2">
-              <span class="drawer-item-price font-serif text-sm font-semibold text-[#004438]">${formatPrice(price)}</span>
-              <button type="button" class="px-3 py-1 bg-[#004438] text-white text-[11px] font-medium tracking-wide hover:bg-[#065b4c] transition-colors" data-wishlist-action="add-to-cart" data-id="${item.id}">
+            <div class="drawer-item-bottom">
+              <span class="drawer-item-price">${formatPrice(price)}</span>
+              <button type="button" class="drawer-wishlist-add-btn" data-wishlist-action="add-to-cart" data-id="${item.id}">
                 Add to Bag
               </button>
             </div>
