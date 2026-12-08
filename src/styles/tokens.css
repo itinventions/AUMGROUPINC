@@ -1,0 +1,74 @@
+/* ==========================================================================
+   AUM GROUP INC. — CENTRALIZED LUXURY DESIGN SYSTEM TOKENS
+   Reference Blueprint: 1440px Editorial Canvas
+   ========================================================================== */
+
+:root {
+  /* Brand Colour Palette */
+  --navy-primary: #030914;
+  --navy-secondary: #080F1D;
+  --navy-elevated: #0D1628;
+  --gold-champagne: #C5A46D;
+  --gold-muted: #A88B58;
+  --gold-soft: rgba(197, 164, 109, 0.28);
+  --gold-tint: #F8F4EC;
+
+  --white: #FFFFFF;
+  --off-white: #FAFAF8;
+  --grey-light: #EFEFEF;
+  --grey-card: #F3F3F1;
+
+  --text-dark: #171717;
+  --text-secondary: #666666;
+  --text-on-dark: #FFFFFF;
+  --text-muted-dark: rgba(255, 255, 255, 0.78);
+
+  --border-subtle: #DEDEDE;
+  --border-dark: rgba(255, 255, 255, 0.22);
+  --border-gold: rgba(197, 164, 109, 0.55);
+
+  /* Typography — Mandatory Cormorant Garamond */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  /* Responsive Typography Scale (clamp) */
+  --fs-hero: clamp(2.25rem, 4.6vw, 4.5rem);          /* 36px -> 72px */
+  --fs-section: clamp(1.875rem, 3.1vw, 3.125rem);    /* 30px -> 50px */
+  --fs-secondary: clamp(1.75rem, 2.5vw, 2.625rem);   /* 28px -> 42px */
+  --fs-product: clamp(1.375rem, 1.8vw, 1.7rem);      /* 22px -> 27px */
+  --fs-body: clamp(1.0625rem, 1.25vw, 1.25rem);      /* 17px -> 20px */
+  --fs-nav: clamp(1rem, 1.1vw, 1.125rem);            /* 16px -> 18px */
+  --fs-btn: clamp(0.9375rem, 1vw, 1.0625rem);        /* 15px -> 17px */
+  --fs-label: clamp(0.875rem, 0.95vw, 1rem);         /* 14px -> 16px */
+
+  /* Layout & Grid */
+  --container-max: 1440px;
+  --content-max: 1280px;
+  --gutter-desktop: clamp(48px, 5.5vw, 80px);
+  --gutter-tablet: 32px;
+  --gutter-mobile: 20px;
+  --header-height: 80px;
+  --header-height-mobile: 68px;
+  --touch-target: 44px;
+
+  /* Spacing Rhythm */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 72px;
+  --space-2xl: 96px;
+
+  /* Borders & Image Ratios */
+  --radius-none: 0px;
+  --radius-card: 6px;
+  --radius-pill: 999px;
+  --ratio-square: 1 / 1;
+  --ratio-product: 4 / 4.3;
+  --ratio-portrait: 3 / 4;
+
+  /* Motion Timings */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 240ms;
+  --dur-mid: 320ms;
+  --dur-editorial: 680ms;
+}

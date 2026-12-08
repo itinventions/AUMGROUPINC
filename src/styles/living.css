@@ -1,0 +1,705 @@
+/* ==========================================================================
+   AUM GROUP INC. — LIVING LUXURY & CONTINUOUS ANIMATION SYSTEM
+   Centralized pause-aware continuous motion (tab visibility + offscreen)
+   ========================================================================== */
+
+/* Global Pause Override (tab inactive / manual pause / reduced motion) */
+html.ambient-paused .hero-layer-silk,
+html.ambient-paused .hero-layer-ring,
+html.ambient-paused .hero-ring-glint,
+html.ambient-paused .hero-layer-reflection,
+html.ambient-paused .hero-slide-bg,
+html.ambient-paused .living-photo-base,
+html.ambient-paused .living-lighting-layer,
+html.ambient-paused .living-metallic-sweep,
+html.ambient-paused .editorial-living-camera,
+html.ambient-paused .editorial-ambient-light,
+html.ambient-paused .infinite-showcase-track,
+html.ambient-paused .showcase-frame-img,
+html.ambient-paused .showcase-ambient-left,
+html.ambient-paused .showcase-ambient-top,
+html.ambient-paused .showcase-ambient-bottom {
+  animation-play-state: paused !important;
+}
+
+.is-living-paused .living-photo-base,
+.is-living-paused .living-lighting-layer,
+.is-living-paused .living-metallic-sweep,
+.is-living-paused .editorial-living-camera,
+.is-living-paused .editorial-ambient-light,
+.is-living-paused .infinite-showcase-track,
+.is-living-paused .showcase-frame-img,
+.is-living-paused .showcase-ambient-left,
+.is-living-paused .showcase-ambient-top,
+.is-living-paused .showcase-ambient-bottom {
+  animation-play-state: paused !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. 5-SLIDE AUTOMATIC HERO CAMPAIGN CAROUSEL
+   -------------------------------------------------------------------------- */
+.hero-slide-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  clip-path: inset(0 0 0 6%);
+  transform: scale(1.03);
+  transition: opacity 1.15s var(--ease-luxury),
+    clip-path 1.15s var(--ease-luxury),
+    transform 1.25s var(--ease-luxury);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-slide-layer.is-slide-active {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+  z-index: 1;
+}
+
+.hero-slide-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  animation: heroSlideCamera 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-slide-tone-gold {
+  object-position: 62% center;
+}
+
+.hero-slide-tone-custom {
+  object-fit: contain;
+  background-color: var(--navy-primary);
+  object-position: center 62%;
+}
+
+@keyframes heroSlideCamera {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(-0.6%, -0.6%, 0); }
+}
+
+.hero-slide-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 58% 60% at 50% 48%,
+    rgba(3, 9, 20, 0.62) 0%,
+    rgba(3, 9, 20, 0.36) 72%,
+    rgba(3, 9, 20, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-slide-cta-wrap {
+  margin-top: 24px;
+  animation: heroTextFade 0.85s var(--ease-luxury) 0.42s both;
+}
+
+/* Carousel Progress Indicators & Controls */
+.hero-carousel-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 14px;
+  background-color: rgba(3, 9, 20, 0.48);
+  border: 1px solid rgba(197, 164, 109, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+.hero-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color var(--dur-fast);
+}
+
+.hero-ctrl-btn:hover {
+  color: var(--gold-champagne);
+}
+
+.hero-progress-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-progress-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 2px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  transition: color var(--dur-fast);
+}
+
+.hero-progress-item.is-active {
+  color: var(--gold-champagne);
+}
+
+.hero-progress-track {
+  width: 26px;
+  height: 1.5px;
+  background-color: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  display: block;
+}
+
+.hero-progress-item.is-active .hero-progress-track {
+  width: 44px;
+}
+
+.hero-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--gold-champagne);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.hero-progress-fill.is-filling {
+  animation: heroProgressFill 7s linear forwards;
+}
+
+.hero-progress-fill.is-static-full {
+  transform: scaleX(1);
+}
+
+@keyframes heroProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* --------------------------------------------------------------------------
+   2. REUSABLE <LivingPhoto> CONTINUOUS LAYERS & LIGHTING
+   -------------------------------------------------------------------------- */
+.living-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.living-photo-base,
+.living-photo-alt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease-luxury), opacity 0.45s var(--ease-luxury);
+}
+
+.living-photo-alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+}
+
+.category-media-box:hover .living-photo-alt,
+.bestseller-media-wrap:hover .living-photo-alt {
+  opacity: 1;
+  transform: scale(1.045);
+}
+
+.catalog-card-media:hover .living-photo-alt {
+  opacity: 1;
+  transform: none;
+}
+
+/* Gentle continuous ambient camera modes (different durations, no robotic sync) */
+.living-camera-float .living-photo-base {
+  animation: ambientFloat 8.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.living-camera-drift .living-photo-base {
+  animation: ambientDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.living-camera-zoom .living-photo-base {
+  animation: ambientZoom 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ambientFloat {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.028) translate3d(0, -3px, 0); }
+}
+
+@keyframes ambientDrift {
+  0% { transform: scale(1.01) translate3d(-0.8%, 0, 0); }
+  100% { transform: scale(1.05) translate3d(0.8%, -0.8%, 0); }
+}
+
+@keyframes ambientZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.045); }
+}
+
+/* Real-Time Jewellery Lighting Layer (masked radial spotlight + metallic sweep) */
+.living-lighting-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: livingSpotMove 11s ease-in-out infinite alternate;
+}
+
+.living-light-diamond {
+  background: radial-gradient(circle 48% at 50% 42%, rgba(255, 255, 255, 0.28), transparent 70%);
+}
+
+.living-light-gold {
+  background: radial-gradient(circle 50% at 48% 48%, rgba(212, 175, 106, 0.16), transparent 72%);
+}
+
+.living-light-silver {
+  background: radial-gradient(circle 50% at 50% 46%, rgba(218, 228, 242, 0.24), transparent 70%);
+}
+
+.living-light-emerald {
+  background: radial-gradient(circle 54% at 52% 46%, rgba(16, 138, 80, 0.16), transparent 72%);
+}
+
+.living-light-spotlight {
+  background: radial-gradient(circle 52% at 50% 45%, rgba(255, 248, 230, 0.14), transparent 72%);
+}
+
+@keyframes livingSpotMove {
+  0% { opacity: 0.35; transform: translate3d(-6%, -3%, 0); }
+  100% { opacity: 0.85; transform: translate3d(6%, 4%, 0); }
+}
+
+.living-metallic-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 248, 232, 0.16) 49%,
+    transparent 74%
+  );
+  transform: translateX(-115%);
+  animation: metallicContinuousSweep 12s var(--ease-luxury) infinite;
+  pointer-events: none;
+}
+
+@keyframes metallicContinuousSweep {
+  0%, 55% { transform: translateX(-115%); opacity: 0; }
+  75% { opacity: 0.85; }
+  95%, 100% { transform: translateX(125%); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   5. CATEGORY GENTLE 3D DEPTH & GOLD BORDER TRACE ON DESKTOP HOVER
+   -------------------------------------------------------------------------- */
+.category-living-wrap {
+  transition: transform 0.55s var(--ease-luxury);
+}
+
+.category-media-box:hover .category-living-wrap {
+  transform: perspective(900px) rotateX(1.5deg) rotateY(-1.5deg) scale(1.03);
+}
+
+.category-gold-border-trace {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid var(--gold-champagne);
+  clip-path: inset(0 100% 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.55s var(--ease-luxury);
+}
+
+.category-card:hover .category-gold-border-trace {
+  clip-path: inset(0 0 0 0);
+}
+
+/* --------------------------------------------------------------------------
+   6. INFINITE LUXURY JEWELLERY SHOWCASE (INSIDE BESTSELLERS)
+   -------------------------------------------------------------------------- */
+.infinite-showcase-wrap {
+  margin-top: clamp(36px, 4.5vw, 56px);
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.infinite-showcase-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.infinite-showcase-eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.infinite-showcase-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.showcase-nudge-btn {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-subtle);
+  color: var(--navy-primary);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.showcase-nudge-btn:hover {
+  border-color: var(--gold-champagne);
+  color: var(--gold-muted);
+}
+
+.infinite-showcase-viewport {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.infinite-showcase-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.infinite-showcase-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: infiniteMarquee 46s linear infinite;
+  will-change: transform;
+}
+
+@keyframes infiniteMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.infinite-showcase-item {
+  width: 210px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+.infinite-showcase-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #F4F4F4;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition: border-color var(--dur-mid);
+}
+
+.infinite-showcase-item:hover .infinite-showcase-thumb {
+  border-color: rgba(197, 164, 109, 0.65);
+}
+
+.infinite-showcase-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-luxury);
+}
+
+.infinite-showcase-item:hover .infinite-showcase-thumb img {
+  transform: scale(1.05);
+}
+
+.infinite-showcase-name {
+  margin-top: 10px;
+  font-size: 17px;
+  color: var(--text-dark);
+  line-height: 1.25;
+}
+
+.infinite-showcase-dept {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--gold-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   7 & 8. PRECISION & LIVING EDITORIAL MODEL CAMERA MOTION
+   -------------------------------------------------------------------------- */
+.precision-depth-inner,
+.precision-living-box {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s var(--ease-luxury);
+}
+
+.editorial-model-section {
+  position: relative;
+}
+
+.editorial-living-camera {
+  animation: editorialCameraDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes editorialCameraDrift {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(-0.6%, -1%, 0); }
+}
+
+.editorial-ambient-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 36% at 36% 42%,
+    rgba(255, 250, 236, 0.1) 0%,
+    transparent 70%
+  );
+  animation: livingSpotMove 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Quick View Zoom Support */
+.quickview-main-box {
+  cursor: zoom-in;
+}
+
+.quickview-main-box.is-zoomed {
+  cursor: zoom-out;
+}
+
+.quickview-main-img {
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.quickview-main-box.is-zoomed .quickview-main-img {
+  transform: scale(1.75);
+}
+
+/* --------------------------------------------------------------------------
+   10. LIVING EDITORIAL COLLAGE INDEPENDENT MOTION + CROSSFADE
+   -------------------------------------------------------------------------- */
+.showcase-ambient-left {
+  animation: showcaseDriftA 13s ease-in-out infinite alternate;
+}
+
+.showcase-ambient-center .showcase-frame-img {
+  animation: editorialCameraDrift 19s ease-in-out infinite alternate;
+}
+
+.showcase-ambient-top {
+  animation: showcaseDriftB 15s ease-in-out infinite alternate;
+}
+
+.showcase-ambient-bottom {
+  animation: showcaseDriftA 16s ease-in-out 2s infinite alternate;
+}
+
+@keyframes showcaseDriftA {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes showcaseDriftB {
+  0% { transform: translate3d(0, -4px, 0); }
+  100% { transform: translate3d(4px, 4px, 0); }
+}
+
+.showcase-crossfade-img {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.1s var(--ease-luxury), transform 0.65s var(--ease-luxury);
+}
+
+.showcase-crossfade-img.is-frame-visible {
+  opacity: 1;
+}
+
+.showcase-crossfade-img.is-frame-hidden {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   11. CUSTOM JEWELLERY 14s CONTINUOUS STORYTELLING STAGES
+   -------------------------------------------------------------------------- */
+.custom-story-stage-0 .custom-sketch-blueprint {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.custom-story-stage-0 .custom-photo-reveal-layer {
+  opacity: 0.14;
+  clip-path: inset(0 82% 0 0);
+}
+
+.custom-story-stage-1 .custom-sketch-blueprint {
+  opacity: 0.92;
+  filter: drop-shadow(0 0 8px rgba(197, 164, 109, 0.35));
+}
+
+.custom-story-stage-1 .custom-photo-reveal-layer {
+  opacity: 0.35;
+  clip-path: inset(0 45% 0 0);
+}
+
+.custom-story-stage-2 .custom-sketch-blueprint {
+  opacity: 0.25;
+}
+
+.custom-story-stage-2 .custom-photo-reveal-layer {
+  opacity: 0.96;
+  clip-path: inset(0 0% 0 0);
+}
+
+.custom-story-stage-3 .custom-sketch-blueprint {
+  opacity: 0.08;
+}
+
+.custom-story-stage-3 .custom-photo-reveal-layer {
+  opacity: 1;
+  clip-path: inset(0 0% 0 0);
+}
+
+.custom-story-stage-3 .custom-metallic-sheen {
+  transform: translateX(120%);
+}
+
+.custom-sketch-blueprint,
+.custom-photo-reveal-layer {
+  transition: opacity 1.1s var(--ease-luxury),
+    clip-path 1.1s var(--ease-luxury),
+    filter 0.9s var(--ease-luxury);
+}
+
+.custom-stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.custom-stage-pill {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.custom-stage-pill.is-active,
+.custom-stage-pill:hover {
+  border-color: var(--gold-champagne);
+  color: var(--gold-champagne);
+}
+
+/* --------------------------------------------------------------------------
+   15. MOBILE OPTIMIZATIONS (INDEPENDENT LIGHTWEIGHT MOTION)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .hero-carousel-controls {
+    bottom: 14px;
+    padding: 4px 10px;
+    gap: 8px;
+  }
+
+  .hero-progress-num {
+    display: none;
+  }
+
+  .hero-progress-track {
+    width: 18px;
+  }
+
+  .hero-progress-item.is-active .hero-progress-track {
+    width: 28px;
+  }
+
+  .hero-desktop-canvas {
+    padding-bottom: 68px;
+  }
+
+  .category-media-box:hover .living-photo-wrap,
+  .category-media-box:hover .category-living-wrap {
+    transform: none;
+  }
+
+  .infinite-showcase-item {
+    width: 164px;
+  }
+
+  .custom-story-stage-0 .custom-photo-reveal-layer,
+  .custom-story-stage-1 .custom-photo-reveal-layer {
+    opacity: 1;
+    clip-path: none;
+  }
+
+  .showcase-ambient-left,
+  .showcase-ambient-top,
+  .showcase-ambient-bottom {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-layer,
+  .hero-slide-bg,
+  .living-photo-base,
+  .living-lighting-layer,
+  .living-metallic-sweep,
+  .editorial-living-camera,
+  .editorial-ambient-light,
+  .infinite-showcase-track,
+  .showcase-ambient-left,
+  .showcase-ambient-top,
+  .showcase-ambient-bottom {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .custom-photo-reveal-layer {
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
